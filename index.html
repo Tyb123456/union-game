@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZKGM Bubble Popper</title>
+<style>
+    body {
+        background-color: #0d0d0d;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        margin-top: 20px;
+        color: #0ff;
+        text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+    }
+    #gameArea {
+        position: relative;
+        width: 100vw;
+        height: 80vh;
+        overflow: hidden;
+        border: 2px solid #0ff;
+        margin: 20px auto;
+        background: radial-gradient(circle, #001 0%, #000 100%);
+    }
+    .bubble {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background-color: rgba(0, 255, 255, 0.6);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        font-weight: bold;
+        color: black;
+        text-shadow: 0 0 5px #fff;
+        cursor: pointer;
+        box-shadow: 0 0 20px #0ff;
+    }
+    #score, #timer {
+        font-size: 1.2em;
+        margin: 10px;
+    }
+    #endScreen {
+        display: none;
+    }
+    button {
+        background-color: #0ff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #000;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 0 10px #0ff;
+    }
+</style>
+</head>
+<body>
+<h1>ZKGM Bubble Popper</h1>
+<div id="score">Score: 0</div>
+<div id="timer">Time: 30</div>
+<div id="gameArea"></div>
+<div id="endScreen">
+    <h2>Game Over!</h2>
+    <p id="finalScore"></p>
+    <button onclick="location.reload()">Play Again</button>
+</div>
+<script>
+    let score = 0;
+    let timeLeft = 30;
+    const gameArea = document.getElementById('gameArea');
+    const scoreDisplay = document.getElementById('score');
+    const timerDisplay = document.getElementById('timer');
+    const endScreen = document.getElementById('endScreen');
+    const finalScore = document.getElementById('finalScore');
+
+    function createBubble() {
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        bubble.style.left = Math.random() * (gameArea.clientWidth - 60) + 'px';
+        bubble.style.top = Math.random() * (gameArea.clientHeight - 60) + 'px';
+        bubble.textContent = 'ZKGM';
+        bubble.onclick = () => {
+            score++;
+            scoreDisplay.textContent = 'Score: ' + score;
+            bubble.remove();
+        };
+        gameArea.appendChild(bubble);
+        setTimeout(() => {
+            if (bubble.parentNode) bubble.remove();
+        }, 1500);
+    }
+
+    function startGame() {
+        const bubbleInterval = setInterval(createBubble, 800);
+        const timerInterval = setInterval(() => {
+            timeLeft--;
+            timerDisplay.textContent = 'Time: ' + timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(bubbleInterval);
+                clearInterval(timerInterval);
+                gameArea.innerHTML = '';
+                finalScore.textContent = 'Your score: ' + score;
+                endScreen.style.display = 'block';
+            }
+        }, 1000);
+    }
+
+    startGame();
+</script>
+</body>
+</html>
